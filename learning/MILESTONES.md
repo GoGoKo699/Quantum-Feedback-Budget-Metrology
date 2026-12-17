@@ -1,6 +1,6 @@
 # 30 milestones for monitored quantum metrology
 
-Follow one route from a single jump to the optimal allocation of feedback across an array. The first 12 milestones assemble the monitored experiment and its statistical target. The remaining 18 develop the sensing protocol, the converse, and the role of delayed information. Start with the [monitoring bridge](MONITORING_BRIDGE.md) for the educational anchor and a complete two-sensor trajectory.
+Follow one route from a single jump to the optimal allocation of feedback across an array. The first 12 milestones assemble the monitored experiment and its statistical target. The remaining 18 develop the sensing protocol, the converse, and the role of delayed and missing information. Start with the [monitoring bridge](MONITORING_BRIDGE.md) for the educational anchor and a complete two-sensor trajectory.
 
 ## Phase I background and preliminaries
 
@@ -248,60 +248,60 @@ Follow one route from a single jump to the optimal allocation of feedback across
 
 ### M25 The latency information boundary
 
-**Question.** What may a delayed controller know while the phase is accumulating?
+**Question.** What can delayed control know, and what does that change in allocating pulses?
 
-**Target.** At time $`t`$, separate the jump record through $`t-\delta`$ from the recent jumps in $`(t-\delta,t]`$. The phase readout can still use the full record after sensing. Keep its terminal information distinct from what the controller can use to choose interior operations.
+**Target.** Distinguish reports through $`t-\delta`$ from the recent flips and from the completed terminal record. The parity of the recent interval has mean $`e^{-2\gamma_i\delta}`$, yielding the delayed priority $`w_i e^{-2\gamma_i\delta}/\gamma_i`$ within the sign-preserving class. Compute when the rates and weights change the preferred site.
 
-**Uses.** M05–M06 and M12. Precisely states the change to the immediate-monitoring interface.
-
-**Read.** [Delayed control model](../science/latency.md).
-
-### M26 Recent flip parity under delayed correction
-
-**Question.** What sign remains uncertain when every eligible flip receives a delayed response?
-
-**Target.** For the fully protected interior of a scheduled window, cancel all physical flips older than $`\delta`$. The remaining sign is the parity of flips in the recent interval. Its mean is $`e^{-2\gamma_i\delta}`$, which multiplies the long-time signal weight attained by the delayed policy.
-
-**Uses.** M16–M17 and M25. Derives the cost of leaving noise uncorrected during the response delay.
-
-**Read.** [Delayed protocol and parity](../science/latency.md#why-the-delay-enters-as-a-weight).
-
-### M27 Allocating feedback with latency
-
-**Question.** How does a fixed delay change the priority order?
-
-**Target.** Work out the corrected-window value $`w_i e^{-2\gamma_i\delta}`$ and compare it to the same pulse rate $`\gamma_i`$. With weights $`(1,4)`$ and rates $`(1,3)`$, the second sensor has priority at zero delay, while the first has priority at $`\delta=0.1`$ in matching time units. Read the assumptions of the delayed converse before transferring this rule to other controllers.
-
-**Uses.** M18, M22, and M25–M26. Connects the changed record interface to a changed controller.
+**Uses.** M05–M06, M12, M16–M18 and M22.
 
 **Read.** [Delayed allocation and converse](../science/latency.md#exact-allocation-with-sign-controls).
 
-### M28 A coherent refresh on a fixed schedule
+### M26 Coherent refresh on a fixed schedule
 
-**Question.** How can an ancillary reference restore the sensor before the latest mark is available?
+**Question.** How can an ancilla restore a sensor before its latest report arrives?
 
-**Target.** Follow the periodic operation $`|j,j\oplus e,0\rangle\mapsto|j,j,e\rangle`$. The scratch stores the error bit $`e`$ without distinguishing the two logical branches $`j`$. Compare the mean telegraph sign across a refresh interval of length $`\delta`$ with the delayed sign policy's mean $`e^{-2\gamma\delta}`$. Explain how the coherent operation achieves a strictly greater coefficient with the stated cost for the composite gate.
+**Target.** Follow the operation $`|j,j\oplus e,0\rangle\mapsto|j,j,e\rangle`$. Show its unit action charge and explain why the scratch stores the error but not the logical branch. Compare its interval-averaged telegraph sign to the delayed sign policy's mean and identify why this gate is not sign-preserving.
 
-**Uses.** M11, M16, and M25–M27. Establishes where the delayed sign-control optimum stops applying.
+**Uses.** M11, M16 and M25.
 
 **Read.** [Coherent refresh and its cost](../science/latency.md#coherent-refresh-can-do-better).
 
-### M29 Checking the protocol and its physical scope
+### M27 Missing reports split the parity
 
-**Question.** What do the finite checks verify, and what would an experimental test need?
+**Question.** What changes if a report never arrives, even after the sensing interval?
 
-**Target.** Compare the stopping-time calculation for identical sensors with simulations that draw explicit jump histories. Identify the device assumptions each check inherits, including known rates, exact time labels, reliable site actuation, and a local operating point. Distinguish the study's interior control budget from detection, calibration, preparation, and measurement costs. Explain what additional localization guarantee would be needed for a precision claim across a fixed frequency band.
+**Target.** Thin the physical flip stream into independent reported and hidden Poisson clocks. Factor the dressed signal into reported/control parity and hidden parity. Derive the hidden two-time kernel and its different cross-site kernel, and explain why granting the hidden path only at readout bounds the accessible information.
 
-**Uses.** M07, M12–M16 and M24–M28. Connects the finite checks, theorem, and a possible device.
+**Uses.** M05, M16, M19 and M25.
 
-**Read.** [Verification](../verification/README.md) and [model and scope](../science/model.md).
+**Read.** [Missed marks and kernel converse](../science/missed-marks.md#converse-conditional-parity-kernels).
 
-### M30 The complete scientific story
+### M28 The new allocation maximum
 
-**Question.** What does feedback accomplish that an error record alone cannot accomplish?
+**Question.** How much time can the controller protect when some reports are missing?
 
-**Target.** Explain how the record labels past signs, while a paid physical action changes future signs. Reconstruct the chain from sign correction and local parity readout through Poisson drift and the allocation dual. Distinguish the exact immediate and delayed sign-control limits, the attainable coherent delayed coefficient, and the open problem of optimal coherent control with positive delay.
+**Target.** Apply the compensated-count identity in bins to constrain the masses of the time profiles by the actual pathwise budget. Use the density quantile inequality to show that initial contiguous windows maximize the diagonal and cross-site kernels. Recover the perfect-record knapsack at zero missed-count limit; compare the feasible split with both endpoints in the worked example.
 
-**Uses.** M12–M29. Integrates the result, its strongest proof idea, and its operational limits.
+**Uses.** M17–M22, M24 and M27.
 
-**Read.** [Project model](../science/model.md), [protocol](../science/feedback.md), [converse](../science/fisher-bound.md), and [latency](../science/latency.md).
+**Read.** [Profile and allocation proof](../science/missed-marks.md#the-hard-cap-constrains-time-profiles) and [worked allocation](../science/missed-marks.md#a-changed-allocation-decision).
+
+### M29 Actual readout without external hidden records
+
+**Question.** Can the conditional full-path bound be attained without giving the detector's missing timestamps to the controller?
+
+**Target.** Copy parity relative to the reference with commuting gates, store it on a deterministic grid, and read it only at the endpoint. Derive the bound on the grid's exposure error and the conditional mean exposure in the actual parity score. Identify why an intermediate syndrome report would change the information contract, and count the scratch and CNOT costs separately from physical action.
+
+**Uses.** M07–M09, M14–M15, M26–M28.
+
+**Read.** [Terminal-only syndrome logging](../science/missed-marks.md#attainment-without-a-hidden-bath-record).
+
+### M30 The complete resource comparison
+
+**Question.** Which limitations of the record can coherent control overcome, and which conclusions have actually been proved?
+
+**Target.** Connect the exact perfect-report law, delayed sign optimum and missed-count crossover. Explain why fixed missed rate removes the sign class's quadratic-in-time information but fixed-rate coherent refresh can retain it at the nominal origin even when no report arrives. Reproduce the finite kernel and circuit checks. Distinguish a local precision theorem from a global frequency guarantee and an attainable coherent coefficient from unrestricted optimality.
+
+**Uses.** M12–M29.
+
+**Read.** [Model](../science/model.md), [converse](../science/fisher-bound.md), [coherent missed-mark example](../science/missed-marks.md#coherent-refresh-beyond-sign-control), and [verification](../verification/README.md).

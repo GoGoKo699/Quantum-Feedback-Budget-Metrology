@@ -7,7 +7,9 @@ Consider a fixed array of qubit sensors. Sensor $`i`$ couples to the unknown fre
 \qquad H_\omega=\frac{\omega}{2}\sum_{i=1}^N w_i Z_i .
 ```
 
-We fix the monitoring instrument. Every jump is the unitary $`X_i`$ and produces a classical mark identifying $`i`$ and the physical event time. The identity $`(\sqrt{\gamma_i}X_i)^\dagger(\sqrt{\gamma_i}X_i)=\gamma_i I`$ makes these marked processes independent Poisson clocks for every input, frequency and control, with normalized no-jump evolution unitary. There is no coherent access to the bath or choice of another measurement of it. The controller has the marks as they occur in the zero-delay model. In the delay model it receives a physical mark from time $`s`$ at time $`s+\delta`$. At readout the experiment waits, if needed, to collect the full record of marks generated during the interrogation.
+The baseline uses perfect detection. Every jump is the unitary $`X_i`$ and produces a classical mark identifying $`i`$ and the physical event time. The identity $`(\sqrt{\gamma_i}X_i)^\dagger(\sqrt{\gamma_i}X_i)=\gamma_i I`$ makes these marked processes independent Poisson clocks for every input, frequency and control, with normalized no-jump evolution unitary. There is no coherent access to the bath or choice of another measurement of it. The controller has the marks as they occur in the zero-delay model. In the delay model it receives a physical mark from time $`s`$ at time $`s+\delta`$. At readout the experiment waits, if needed, to collect the full record of marks generated during the interrogation.
+
+The [independently missed-mark variation](missed-marks.md) keeps the same physical dynamics, but splits each Poisson flip stream into mutually independent reported and unreported clocks. Only reported clocks are available to the controller, and only terminal measurement may use stored ancillary syndrome data. The hard action charge is unchanged.
 
 ## What is charged
 
@@ -41,9 +43,12 @@ The variables $`x_i`$ are fractions of protected time. An optimal allocation fil
 
 With delay $`\delta`$, the sharp law within the class of controls preserving each physical $`Z_i`$ up to sign uses weights $`w_i e^{-2\gamma_i\delta}`$ in the same optimization. A coherent reset using an ancilla can exceed that restricted optimum. See the [delay theorem and separation](latency.md).
 
+When jumps are independently missed, define the scaled expected missed count $`\kappa_i=\lim_{T	o\infty}\mu_i(T)T`$. The [missed-mark theorem](missed-marks.md#instrument-and-theorem) gives the exact sign-preserving coefficient at any such scales, with a nonlinear allocation replacing the perfect-record knapsack. It includes the strict separation between fixed positive missed rates and periodic coherent refresh. That refresh is an attainable bound, not the general coherent optimum. The local nominal-frequency scope and the original in-run unitary interface remain essential.
+
 ## Reading order
 
 1. [The allocation and estimator](feedback.md) show exactly which pulses to apply and what the resulting measurement estimates.
 2. [The converse](fisher-bound.md) explains why coherent control cannot do better at zero delay.
 3. [Feedback latency](latency.md) gives the sharp sign-preserving law and what changes when coherent controls are available.
-4. [Related work](../references/RELATED_WORK.md) and [finite checks](../verification/README.md) record attribution and validation.
+4. [Missed marks](missed-marks.md) quantifies independent detector misses without supplying an extra in-run syndrome record.
+5. [Related work](../references/RELATED_WORK.md) and [finite checks](../verification/README.md) record attribution and validation.

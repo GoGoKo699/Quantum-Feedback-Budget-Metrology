@@ -4,9 +4,10 @@ From the repository root, run
 
 ```sh
 python3 verification/run_checks.py
+python3 verification/check_missed_marks.py
 ```
 
-The script uses the Python standard library and fixed random seeds. It prints the quadrature results, simulation estimates and circuit checks. It typically runs in a few seconds.
+Both scripts use the Python standard library and fixed random seeds. The first prints the quadrature results, simulation estimates and circuit checks. It typically runs in a few seconds.
 
 ## Zero and finite feedback budgets
 
@@ -31,3 +32,9 @@ For a single sensor with $`\gamma=1`$, $`T=20`$ and delay $`\delta=0.5`$, the si
 A separate state-vector calculation checks the coherent refresh on all eight basis inputs, including its unit chord action. Two refreshes preserve the sum of the signed exposures over three sensing blocks, and a fixed reference-and-sensor quadrature parity with record-dependent sign attains the conditional information 0.64 in the checked branch. With rate and delay both equal to 1, this protocol's long-time coefficient of $`T^2`$ is 0.18691127, compared with 0.01831564 for optimal sign-only control under the same action budget. [Latency analysis](../science/latency.md)
 
 The finite checks test the stated examples and implementations. The general converse and long-time limits follow from the analytical arguments.
+
+## Independently missed marks
+
+The additional deterministic script verifies 10,645 piecewise-constant integrated-kernel profiles, including mixed-sign and two-site cross terms, against the analytic contiguous-window bounds. It checks the perfect-report limit, the finite scheduled-policy moments, a Poisson clipping bound and the normalized grid approximation error. All eight basis states verify the composite refresh operator; the syndrome-copy and logical restoration identities are checked on both error sectors. The derivative of the telegraph characteristic function independently reproduces the local parity slope. A five-qubit state-vector test verifies the actual quadrature readout on two paths with identical stored and final syndromes: the conditional score slope is 0.38 and the local conditional FI is 0.1444 (square of the conditional mean, not mean square).
+
+For weights (1,3), rates (1,2), missed-count limits (0,3) and action rate 1, the old priority gives 1.024893534 compared with 1.075356509 for the feasible split (0.8,0.1). For one unit-weight sensor at unit rate and action rate, the no-report coherent refresh yields 0.186911268 for the normalized local Fisher coefficient; the sign-preserving optimum at a missed-count limit of 10 is 0.095000000. These checks test the formulas and circuits; the exact asymptotic optimum follows from the [proof](../science/missed-marks.md), not finite enumeration or a finite-cap optimization.
